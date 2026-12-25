@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.token
+*.log
+tmp/
+.test_tmp/
+.DS_Store

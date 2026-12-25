@@ -1,0 +1,17 @@
+{
+  "_note": "SYNTHETIC END-TO-END EXAMPLE — fixed/locked times with no adjustment permission. Not an official case.",
+  "name": "example_fixed_infeasible",
+  "description": "Locked tasks A [0,20) and B [10,30) jointly exceed reader capacity 1 on [10,20); no time may move without explicit permission.",
+  "resources": [
+    {
+      "resource_id": "reader",
+      "name": "Synthetic reader",
+      "concurrent_capacity": 1,
+      "booking_windows": [[0, 60]]
+    }
+  ],
+  "jobs": [
+    {"id": "A", "resource_id": "reader", "start": 0, "end": 20, "demand": 1},
+    {"id": "B", "resource_id": "reader", "start": 10, "end": 30, "demand": 1}
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "_note": "SYNTHETIC EXAMPLE ONLY — not a real protocol, lab, vendor quote, or case from the hidden evaluation set.",
+  "case_id": "example-synthetic-plan-001",
+  "title": "Synthetic example: revise a 3-candidate assay plan under a budget cut",
+  "research_goal": "Determine whether the synthetic additive increases residual activity of the example enzyme across the allowed temperature levels, relative to a vehicle control.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "SYNTHETIC example protocol excerpt",
+      "locator": "synthetic-example://protocol-v1#section-2",
+      "quote": "Example protocol: test temperature in {4, 25, 37, 50} C and enzyme concentration in {0.1, 0.25, 0.5} mg/mL with 2-4 replicates; include vehicle and heat-inactivated controls."
+    },
+    {
+      "source_id": "S2",
+      "title": "SYNTHETIC example planning contract",
+      "locator": "synthetic-example://contract-v1",
+      "quote": "Example planning values only; not live prices, bookings, or safety approvals."
+    }
+  ],
+  "resource_contract": {
+    "currency": "USD",
+    "items": [
+      {
+        "resource_id": "plate_reader",
+        "name": "Example plate reader",
+        "kind": "equipment",
+        "unit": "hour",
+        "unit_price": 40,
+        "capacity": 20,
+        "available": true,
+        "lead_time_days": 0,
+        "scalable": true,
+        "minimum_quantity": 1
+      },
+      {
+        "resource_id": "incubator",
+        "name": "Example incubator",
+        "kind": "equipment",
+        "unit": "hour",
+        "unit_price": 15,
+        "capacity": 100,
+        "available": true,
+        "lead_time_days": 0,
+        "scalable": true,
+        "minimum_quantity": 2
+      },
+      {
+        "resource_id": "assay_kit",
+        "name": "Example assay kit",
+        "kind": "consumable",
+        "unit": "kit",
+        "unit_price": 180,
+        "capacity": 10,
+        "available": true,
+        "lead_time_days": 2,
+        "minimum_quantity": 2,
+        "substitutes": ["assay_kit_b"]
+      },
+      {
+        "resource_id": "assay_kit_b",
+        "name": "Example assay kit B",
+        "kind": "consumable",
+        "unit": "kit",
+        "unit_price": 200,
+        "capacity": 5,
+        "available": true,
+        "lead_time_days": 3
+      },
+      {
+        "resource_id": "reagent_special",
+        "name": "Example special reagent",
+        "kind": "reagent",
+        "unit": "vial",
+        "unit_price": 300,
+        "capacity": 4,
+        "available": true,
+        "lead_time_days": 5
+      }
+    ]
+  },
+  "budget": {"amount": 1500, "currency": "USD", "scope": "example consumables and machine time"},
+  "time_limit": {"max_hours": 8},
+  "parameter_domains": {
+    "temperature_c": {"values": [4, 25, 37, 50], "unit": "C"},
+    "enzyme_conc_mg_ml": {"values": [0.1, 0.25, 0.5], "unit": "mg/mL"},
+    "replicates": {"values": [2, 3, 4], "unit": "count"}
+  },
+  "candidate_plans": [
+    {
+      "id": "v1",
+      "version": "v1",
+      "label": "High-intensity initial draft",
+      "parameters": {"temperature_c": 37, "enzyme_conc_mg_ml": 0.5, "replicates": 4},
+      "resource_usage": [
+        {"resource_id": "plate_reader", "quantity": 6, "unit": "hour"},
+        {"resource_id": "incubator", "quantity": 8, "unit": "hour"},
+        {"resource_id": "assay_kit", "quantity": 4, "unit": "kit"},
+        {"resource_id": "reagent_special", "quantity": 2, "unit": "vial"}
+      ],
+      "steps": [
+        {"id": "s1", "name": "Prepare synthetic samples and controls", "duration_min": 60},
+        {"id": "s2", "name": "Incubate at 37 C", "duration_min": 240},
+        {"id": "s3", "name": "Read plate", "duration_min": 120},
+        {"id": "s4", "name": "Analyze and QC", "duration_min": 60}
+      ]
+    },
+    {
+      "id": "v2",
+      "version": "v2",
+      "label": "Balanced middle draft",
+      "parameters": {"temperature_c": 37, "enzyme_conc_mg_ml": 0.25, "replicates": 3},
+      "resource_usage": [
+        {"resource_id": "plate_reader", "quantity": 3, "unit": "hour"},
+        {"resource_id": "incubator", "quantity": 4, "unit": "hour"},
+        {"resource_id": "assay_kit", "quantity": 2, "unit": "kit"}
+      ],
+      "steps": [
+        {"id": "s1", "name": "Prepare synthetic samples and controls", "duration_min": 60},
+        {"id": "s2", "name": "Incubate at 37 C", "duration_min": 120},
+        {"id": "s3", "name": "Read plate", "duration_min": 90},
+        {"id": "s4", "name": "Analyze and QC", "duration_min": 30}
+      ]
+    },
+    {
+      "id": "v3",
+      "version": "v3",
+      "label": "Low-temperature extensive draft",
+      "parameters": {"temperature_c": 25, "enzyme_conc_mg_ml": 0.5, "replicates": 4},
+      "resource_usage": [
+        {"resource_id": "plate_reader", "quantity": 5, "unit": "hour"},
+        {"resource_id": "incubator", "quantity": 6, "unit": "hour"},
+        {"resource_id": "assay_kit", "quantity": 3, "unit": "kit"},
+        {"resource_id": "reagent_special", "quantity": 1, "unit": "vial"}
+      ],
+      "steps": [
+        {"id": "s1", "name": "Prepare synthetic samples and controls", "duration_min": 60},
+        {"id": "s2", "name": "Incubate at 25 C", "duration_min": 180},
+        {"id": "s3", "name": "Read plate", "duration_min": 120},
+        {"id": "s4", "name": "Analyze and QC", "duration_min": 60}
+      ]
+    }
+  ],
+  "revision_request": {
+    "trigger": "budget_reduction_and_resource_unavailability",
+    "new_budget": {"amount": 450, "currency": "USD"},
+    "unavailable_resources": ["reagent_special"],
+    "reason": "Example revision: budget reduced from 1500 to 450 USD and reagent_special became unavailable."
+  },
+  "output_contract": {
+    "result_file": "result.json",
+    "required_fields": [
+      "case_id",
+      "status",
+      "hypotheses",
+      "variables",
+      "controls",
+      "steps",
+      "parameters",
+      "resources",
+      "decision_criteria",
+      "candidate_analysis",
+      "selected_plan",
+      "revised_plan",
+      "arithmetic",
+      "revision",
+      "change_log",
+      "impact_on_conclusion_scope",
+      "risks",
+      "confirmations",
+      "assumptions",
+      "uncertainties",
+      "evidence",
+      "validation"
+    ]
+  }
+}

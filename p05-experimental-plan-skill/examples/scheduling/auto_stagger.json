@@ -1,0 +1,18 @@
+{
+  "_note": "SYNTHETIC END-TO-END EXAMPLE — auto-stagger only because allow_reschedule is explicitly true. Not an official case.",
+  "name": "example_auto_stagger",
+  "description": "Two 20-minute tasks request the same single-slot reader at t=0; explicit permission enables deterministic staggering to completion time 40.",
+  "allow_reschedule": true,
+  "resources": [
+    {
+      "resource_id": "reader",
+      "name": "Synthetic reader",
+      "concurrent_capacity": 1,
+      "booking_windows": [[0, 60]]
+    }
+  ],
+  "jobs": [
+    {"id": "A", "resource_id": "reader", "start": 0, "end": 20, "demand": 1},
+    {"id": "B", "resource_id": "reader", "start": 0, "end": 20, "demand": 1}
+  ]
+}

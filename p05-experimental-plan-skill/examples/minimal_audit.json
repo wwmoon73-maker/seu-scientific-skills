@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "name": "result_is_object",
+      "passed": true,
+      "detail": "dict",
+      "severity": "failure"
+    },
+    {
+      "name": "case_id_matches",
+      "passed": true,
+      "detail": {
+        "expected": "example-synthetic-plan-001",
+        "actual": "example-synthetic-plan-001"
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "status_valid",
+      "passed": true,
+      "detail": "complete",
+      "severity": "failure"
+    },
+    {
+      "name": "output_contract_fields_present",
+      "passed": true,
+      "detail": {
+        "required": [
+          "case_id",
+          "status",
+          "hypotheses",
+          "variables",
+          "controls",
+          "steps",
+          "parameters",
+          "resources",
+          "decision_criteria",
+          "candidate_analysis",
+          "selected_plan",
+          "revised_plan",
+          "arithmetic",
+          "revision",
+          "change_log",
+          "impact_on_conclusion_scope",
+          "risks",
+          "confirmations",
+          "assumptions",
+          "uncertainties",
+          "evidence",
+          "validation"
+        ],
+        "missing": []
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "output_contract_fields_populated",
+      "passed": true,
+      "detail": {
+        "unpopulated": []
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "six_elements_present",
+      "passed": true,
+      "detail": {
+        "empty": []
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "all_candidates_analyzed",
+      "passed": true,
+      "detail": {
+        "expected": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "analyzed": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "missing": []
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "arithmetic_nonempty",
+      "passed": true,
+      "detail": 49,
+      "severity": "failure"
+    },
+    {
+      "name": "arithmetic_recomputes",
+      "passed": true,
+      "detail": [],
+      "severity": "failure"
+    },
+    {
+      "name": "cost_breakdown_sums_match",
+      "passed": true,
+      "detail": [],
+      "severity": "failure"
+    },
+    {
+      "name": "sources_preserved",
+      "passed": true,
+      "detail": {
+        "case_sources": 2,
+        "result_sources": 2
+      },
+      "severity": "failure"
+    },
+    {
+      "name": "no_placeholder_markers",
+      "passed": true,
+      "detail": [],
+      "severity": "failure"
+    },
+    {
+      "name": "final_plan_feasibility",
+      "passed": true,
+      "detail": true,
+      "severity": "failure"
+    },
+    {
+      "name": "task_md_available",
+      "passed": true,
+      "detail": "examples\\task.example.md",
+      "severity": "warning"
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "passed": true,
+  "case_id": "example-synthetic-plan-001",
+  "result_status": "complete",
+  "summary": {
+    "checks": 14,
+    "failures": 0,
+    "warnings": 0,
+    "passed": true
+  }
+}

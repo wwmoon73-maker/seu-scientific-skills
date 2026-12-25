@@ -1,0 +1,16 @@
+{
+  "_note": "SYNTHETIC MULTI-DEVICE EXAMPLE — shared-device job, precedence, synchronized parallel group, and booking-window alignment. Not an official case.",
+  "name": "example_multi_device_workflow",
+  "description": "prep uses r1+r2; p1/p2 run as a synchronized parallel group on different devices after prep; read uses r1 after both parallel branches finish.",
+  "allow_reschedule": true,
+  "resources": [
+    {"resource_id": "r1", "concurrent_capacity": 1, "booking_windows": [[0, 100]]},
+    {"resource_id": "r2", "concurrent_capacity": 1, "booking_windows": [[0, 100]]}
+  ],
+  "jobs": [
+    {"id": "prep", "resources": ["r1", "r2"], "duration": 10, "demand": 1, "release": 0},
+    {"id": "p1", "resource_id": "r1", "duration": 20, "demand": 1, "depends_on": ["prep"], "parallel_group": "measure"},
+    {"id": "p2", "resource_id": "r2", "duration": 30, "demand": 1, "depends_on": ["prep"], "parallel_group": "measure"},
+    {"id": "read", "resource_id": "r1", "duration": 15, "demand": 1, "depends_on": ["p1", "p2"]}
+  ]
+}
